@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:," />
+  <title>Step-Up SIP &amp; SWP Calculator India | Inflation &amp; LTCG Tax Adjusted</title>
+  <meta name="description" content="Free Indian Step-Up SIP and SWP Retirement Calculator. Plan your wealth accumulation with annual step-ups, SIP stop year, inflation adjustment, 12.5% LTCG tax, and post-retirement SWP payouts." />
+  <meta name="keywords" content="step up SIP calculator India, SWP calculator, retirement calculator India, SIP calculator with inflation, LTCG tax calculator, mutual fund SIP planner" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Step-Up SIP &amp; SWP Calculator India" />
+  <meta property="og:description" content="Model your Step-Up SIP accumulation and Systematic Withdrawal Plan (SWP) retirement corpus in INR with inflation and LTCG tax adjustments." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Step-Up SIP &amp; SWP Calculator India" />
+  <meta name="twitter:description" content="Plan step-up SIP wealth accumulation and SWP retirement payouts in ₹, adjusted for inflation and 12.5% LTCG tax." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Step-Up SIP & SWP Retirement Calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "description": "Free Indian Step-Up SIP and SWP Retirement Calculator with annual step-ups, SIP stop year, inflation adjustment and 12.5% LTCG tax."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --border: #e2e8f0;
+      --chip-bg: #eff6ff;
+      --highlight-bg: #eff6ff;
+      --highlight-border: #bfdbfe;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1220;
+        --card: #111a2c;
+        --text: #e8eef7;
+        --muted: #9db0c7;
+        --primary: #3b82f6;
+        --primary-dark: #93c5fd;
+        --border: #24334d;
+        --chip-bg: #17263f;
+        --highlight-bg: #17263f;
+        --highlight-border: #2c4a7c;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+      padding-bottom: max(20px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    header h1 { font-size: 1.85rem; font-weight: 700; color: var(--text); }
+    header p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+
+    .tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 10px 22px; min-height: 44px; border: 1px solid var(--border); background: var(--card);
+      color: var(--text); border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem;
+      font-family: inherit; transition: all 0.2s;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; }
+    @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 22px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card h2 { font-size: 1.15rem; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+
+    .control { margin-bottom: 16px; }
+    .control-header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+    .control-header span.val {
+      background: var(--chip-bg); color: var(--primary-dark); padding: 2px 8px; border-radius: 5px;
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .control .hint { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    input[type="range"] { width: 100%; min-height: 36px; accent-color: var(--primary); cursor: pointer; }
+
+    .toggles { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .toggle-label { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 500; cursor: pointer; min-height: 44px; padding: 4px 2px; }
+    .toggle-label input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; flex: none; }
+
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 460px) { .stats { grid-template-columns: 1fr 1fr; } .stat-box .number { font-size: 1.05rem; } }
+    .stat-box { background: var(--bg); padding: 14px; border-radius: 8px; border: 1px solid var(--border); }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+    .stat-box .number { font-size: 1.25rem; font-weight: 700; color: var(--text); margin-top: 2px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .stat-box.highlight { background: var(--highlight-bg); border-color: var(--highlight-border); }
+    .stat-box.highlight .number { color: var(--primary-dark); }
+
+    canvas { width: 100%; height: 270px; display: block; margin-top: 10px; }
+    .legend { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; font-size: 0.82rem; margin-top: 8px; color: var(--muted); }
+    .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+    .leg-1::before { background: var(--primary); }
+    .leg-2::before { background: var(--accent); }
+
+    .faq { margin-top: 32px; }
+    .faq h3 { font-size: 1.15rem; margin-bottom: 12px; }
+    .faq details { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 16px; margin-bottom: 10px; }
+    .faq summary { font-weight: 600; cursor: pointer; font-size: 0.95rem; padding: 10px 0; min-height: 44px; display: flex; align-items: center; }
+    .faq p { font-size: 0.9rem; color: var(--muted); margin: 0 0 12px; }
+
+    .disclaimer {
+      margin-top: 28px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--card); font-size: 0.85rem; color: var(--muted);
+    }
+    .disclaimer strong { color: var(--text); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Step-Up SIP &amp; SWP Retirement Calculator</h1>
+      <p>Plan your wealth accumulation in INR (₹) with annual step-ups, stop-year compounding, inflation &amp; LTCG tax</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Calculator sections">
+      <button class="tab-btn active" id="tabSip" onclick="switchTab('sip')">1. Step-Up SIP (Accumulation)</button>
+      <button class="tab-btn" id="tabSwp" onclick="switchTab('swp')">2. SWP Simulator (Retirement)</button>
+    </div>
+
+    <!-- SIP SECTION -->
+    <div id="sipSection" class="grid">
+      <div class="card">
+        <h2>SIP Parameters</h2>
+        <div class="control">
+          <div class="control-header"><label for="sipAmt">Starting Monthly SIP</label><span class="val" id="sipAmtVal">₹12,500</span></div>
+          <input type="range" id="sipAmt" min="1000" max="200000" step="500" value="12500" oninput="calculateAll()" />
+        </div>
+        <div class="control">
+          <div class="control-header"><label for="stepUp">Annual Step-Up (%)</label><span class="val" id="stepUpVal">15%</span></div>
+          <input type="range" id="stepUp" min="0" max="30" step="1" value="15" oninput="calculateAll()" />
+        </div>
+        <div class="control">
+          <div class="control-header"><label for="sipReturn">Expected Annual Return (%)</label><span class="val" id="sipReturnVal">14.0%</span></div>
+          <input type="range" id="sipReturn" min="6" max="22" step="0.5" value="14" oninput="calculateAll()" />
+        </div>
+        <div class="control">
+          <div class="control-header"><label for="stopYear">Stop Contributing After (Years)</label><span class="val" id="stopYearVal">28 Yrs</span></div>
+          <input type="range" id="stopYear" min="1" max="45" step="1" value="28" oninput="calculateAll()" />
+          <p class="hint">After this, no new money goes in — the corpus keeps compounding until the horizon below.</p>
+        </div>
+        <div class="control">
+          <div class="control-header"><label for="totalYears">Total Compounding Horizon (Years)</label><span class="val" id="totalYearsVal">40 Yrs</span></div>
+          <input type="range" id="totalYears" min="5" max="45" step="1" value="40" oninput="calculateAll()" />
+        </div>
+        <div class="control">
+          <div class="control-header"><label for="infRate">Expected Inflation Rate (%)</label><span class="val" id="infRateVal">6.0%</span></div>
+          <input type="range" id="infRate" min="0" max="12" step="0.5" value="6" oninput="calculateAll()" />
+        </div>
+
+        <div class="toggles">
+          <label class="toggle-label"><input type="checkbox" id="adjInflation" onchange="calculateAll()" /> Inflation-Adjusted View (Today's ₹)</label>
+          <label class="toggle-label"><input type="checkbox" id="deductTax" onchange="calculateAll()" /> Deduct Est. 12.5% LTCG Tax</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Projected Accumulation Summary</h2>
+        <div class="stats">
+          <div class="stat-box">
+            <div class="label">Total Out-of-Pocket Invested</div>
+            <div class="number" id="resInvested">₹0</div>
+          </div>
+          <div class="stat-box">
+            <div class="label" id="gainsLabel">Estimated Wealth Gains</div>
+            <div class="number" id="resGains">₹0</div>
+          </div>
+          <div class="stat-box highlight">
+            <div class="label" id="corpusLabel">Final Corpus Value</div>
+            <div class="number" id="resCorpus">₹0</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Est. LTCG Tax (12.5% &gt; ₹1.25L)</div>
+            <div class="number" id="resTax">₹0</div>
+          </div>
+        </div>
+        <canvas id="sipChart" role="img" aria-label="Line chart of projected corpus versus total invested over the years"></canvas>
+        <div class="legend">
+          <span class="leg-1">Projected Corpus</span>
+          <span class="leg-2">Total Invested</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SWP SECTION -->
+    <div id="swpSection" class="grid hidden">
+      <div class="card">
+        <h2>SWP Withdrawal Parameters</h2>
+        <div class="control">
+          <div class="control-header"><label for="swpCustomCorpus">Starting Corpus (From SIP Tab)</label><span class="val" id="swpCorpusVal">₹0</span></div>
+          <input type="range" id="swpCustomCorpus" min="1000000" max="2000000000" step="1000000" value="100000000" oninput="calculateSWP(true)" />
+          <p class="hint">Synced from your SIP projection — drag to override with any corpus. Changing SIP inputs re-syncs it.</p>
+        </div>
+        <div class="control">
+          <div class="control-header"><label for="swpMonthly">Initial Monthly Withdrawal</label><span class="val" id="swpMonthlyVal">₹4,00,000</span></div>
+          <input type="range" id="swpMonthly" min="10000" max="5000000" step="10000" value="400000" oninput="calculateSWP(false)" />
+        </div>
+        <div class="control">
+          <div class="control-header"><label for="swpStepUp">Annual Withdrawal Increase (Inflation %)</label><span class="val" id="swpStepUpVal">6.0%</span></div>
+          <input type="range" id="swpStepUp" min="0" max="12" step="0.5" value="6" oninput="calculateSWP(false)" />
+        </div>
+        <div class="control">
+          <div class="control-header"><label for="swpReturn">Post-Retirement Return (%)</label><span class="val" id="swpReturnVal">8.5%</span></div>
+          <input type="range" id="swpReturn" min="4" max="14" step="0.5" value="8.5" oninput="calculateSWP(false)" />
+        </div>
+        <div class="control">
+          <div class="control-header"><label for="swpYears">Retirement Duration (Years)</label><span class="val" id="swpYearsVal">25 Yrs</span></div>
+          <input type="range" id="swpYears" min="5" max="40" step="1" value="25" oninput="calculateSWP(false)" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>SWP Sustainability Summary</h2>
+        <div class="stats">
+          <div class="stat-box">
+            <div class="label">Starting Corpus</div>
+            <div class="number" id="swpStartDisplay">₹0</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Total Withdrawn</div>
+            <div class="number" id="swpTotalWithdrawn">₹0</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Remaining Corpus</div>
+            <div class="number" id="swpEndBalance">₹0</div>
+          </div>
+          <div class="stat-box highlight">
+            <div class="label">Sustainability</div>
+            <div class="number" id="swpStatus">—</div>
+          </div>
+        </div>
+        <canvas id="swpChart" role="img" aria-label="Line chart of remaining SWP balance over the retirement years"></canvas>
+        <div class="legend">
+          <span class="leg-1">Remaining Balance</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ SECTION -->
+    <section class="faq">
+      <h3>Frequently Asked Questions</h3>
+      <details>
+        <summary>What is a Step-Up SIP, and why does it matter?</summary>
+        <p>A Step-Up SIP raises your monthly investment by a fixed percentage every year — ideally in line with your salary hikes. Even a 10–15% annual step-up dramatically increases the final corpus compared with a flat SIP, because your later, larger instalments still get years to compound while your early instalments do the heavy lifting on growth.</p>
+      </details>
+      <details>
+        <summary>What does "Stop Contributing After" mean?</summary>
+        <p>It models stopping fresh SIP instalments after a set number of years — for example, when you retire or want to redirect cash flow — while the money already invested keeps compounding until the total horizon. This gap between stopping contributions and the final horizon is where compounding does some of its most powerful work.</p>
+      </details>
+      <details>
+        <summary>How does the Inflation-Adjusted View work?</summary>
+        <p>It restates the projected corpus, gains and invested amount in today's purchasing power by deflating them at your expected inflation rate over the full horizon. A corpus of ₹10 crore in 40 years sounds enormous, but at 6% inflation it buys roughly what ₹97 lakh buys today — this view keeps your target honest.</p>
+      </details>
+      <details>
+        <summary>How is the 12.5% LTCG tax estimated?</summary>
+        <p>For equity mutual funds held over a year, long-term capital gains above ₹1.25 lakh in a financial year are currently taxed at 12.5%. The calculator applies 12.5% to total gains above that ₹1.25 lakh exemption as a simple one-time estimate at exit. Real tax depends on when you redeem, your other gains that year, surcharge/cess, and future rule changes — harvesting gains up to the exemption each year can reduce it.</p>
+      </details>
+      <details>
+        <summary>How does the SWP simulator decide if my corpus lasts?</summary>
+        <p>It starts from your projected SIP corpus (or any amount you set with the slider), grows the balance each month at your post-retirement return, and withdraws your monthly amount, which itself rises every year by the withdrawal-increase rate to keep pace with inflation. If the balance hits zero, it reports the year of depletion; otherwise it shows the total withdrawn and what remains at the end of your chosen retirement duration.</p>
+      </details>
+      <details>
+        <summary>What return should I assume?</summary>
+        <p>Indian equity mutual funds have historically delivered roughly 11–14% annualised over long periods, but past performance does not guarantee future returns, and returns are never smooth year to year. Try a conservative figure (for example 10–12% during accumulation and 7–9% after retirement) and check that your plan still works — a plan that only succeeds at 14% is a fragile plan.</p>
+      </details>
+    </section>
+
+    <footer class="disclaimer">
+      <strong>Disclaimer:</strong> This calculator is an educational planning tool, not financial, investment or tax advice.
+      Projections assume constant annual returns and inflation, monthly compounding, and a simplified one-time LTCG estimate;
+      actual market returns vary, and tax rules change. Mutual fund investments are subject to market risks — please read all
+      scheme-related documents carefully and consider speaking to a SEBI-registered investment adviser before investing.
+    </footer>
+  </div>
+
+  <script>
+let latestNominalCorpus = 0;
+function formatINR(num) {
+  if (num >= 1e7) return "₹" + (num / 1e7).toFixed(2) + " Cr";
+  if (num >= 1e5) return "₹" + (num / 1e5).toFixed(2) + " L";
+  return "₹" + Math.round(num).toLocaleString("en-IN");
+}
+function switchTab(tab) {
+  document.getElementById("sipSection").classList.toggle("hidden", tab !== "sip");
+  document.getElementById("swpSection").classList.toggle("hidden", tab !== "swp");
+  document.getElementById("tabSip").classList.toggle("active", tab === "sip");
+  document.getElementById("tabSwp").classList.toggle("active", tab === "swp");
+  if (tab === "swp") calculateSWP(false); else calculateAll();
+}
+function calculateAll() {
+  const sipAmt = +document.getElementById("sipAmt").value;
+  const stepUp = +document.getElementById("stepUp").value / 100;
+  const annReturn = +document.getElementById("sipReturn").value / 100;
+  let stopYear = +document.getElementById("stopYear").value;
+  const totalYears = +document.getElementById("totalYears").value;
+  const infRate = +document.getElementById("infRate").value / 100;
+  const adjInf = document.getElementById("adjInflation").checked;
+  const deductTax = document.getElementById("deductTax").checked;
+  if (stopYear > totalYears) { stopYear = totalYears; document.getElementById("stopYear").value = stopYear; }
+  document.getElementById("sipAmtVal").textContent = "₹" + sipAmt.toLocaleString("en-IN");
+  document.getElementById("stepUpVal").textContent = (stepUp * 100).toFixed(0) + "%";
+  document.getElementById("sipReturnVal").textContent = (annReturn * 100).toFixed(1) + "%";
+  document.getElementById("stopYearVal").textContent = stopYear + " Yrs";
+  document.getElementById("totalYearsVal").textContent = totalYears + " Yrs";
+  document.getElementById("infRateVal").textContent = (infRate * 100).toFixed(1) + "%";
+  const monthlyRate = Math.pow(1 + annReturn, 1 / 12) - 1;
+  let currentSip = sipAmt, corpus = 0, invested = 0;
+  const corpusSeries = [], investedSeries = [];
+  for (let y = 1; y <= totalYears; y++) {
+    for (let m = 1; m <= 12; m++) {
+      const contrib = y <= stopYear ? currentSip : 0;
+      invested += contrib;
+      corpus = (corpus + contrib) * (1 + monthlyRate);
+    }
+    const deflator = adjInf ? Math.pow(1 + infRate, y) : 1;
+    corpusSeries.push(corpus / deflator);
+    investedSeries.push(invested / deflator);
+    if (y < stopYear) currentSip *= (1 + stepUp);
+  }
+  latestNominalCorpus = corpus;
+  document.getElementById("swpCustomCorpus").value = Math.min(2000000000, Math.round(corpus));
+  const rawGains = Math.max(0, corpus - invested);
+  const ltcgTax = rawGains > 125000 ? (rawGains - 125000) * 0.125 : 0;
+  const postTaxCorpus = deductTax ? corpus - ltcgTax : corpus;
+  const finalDeflator = adjInf ? Math.pow(1 + infRate, totalYears) : 1;
+  const displayCorpus = postTaxCorpus / finalDeflator;
+  const displayInvested = invested / finalDeflator;
+  const displayGains = Math.max(0, displayCorpus - displayInvested);
+  document.getElementById("resInvested").textContent = formatINR(displayInvested);
+  document.getElementById("resGains").textContent = formatINR(displayGains);
+  document.getElementById("resCorpus").textContent = formatINR(displayCorpus);
+  document.getElementById("resTax").textContent = formatINR(ltcgTax / finalDeflator);
+  document.getElementById("corpusLabel").textContent = adjInf ? "Real Corpus (Today's ₹)" : "Final Corpus Value";
+  drawLineChart("sipChart", corpusSeries, investedSeries);
+}
+function calculateSWP(useSliderCorpus) {
+  const startCorpus = +document.getElementById("swpCustomCorpus").value;
+  const initMonthly = +document.getElementById("swpMonthly").value;
+  const stepUp = +document.getElementById("swpStepUp").value / 100;
+  const annReturn = +document.getElementById("swpReturn").value / 100;
+  const years = +document.getElementById("swpYears").value;
+  document.getElementById("swpCorpusVal").textContent = formatINR(startCorpus);
+  document.getElementById("swpMonthlyVal").textContent = "₹" + initMonthly.toLocaleString("en-IN");
+  document.getElementById("swpStepUpVal").textContent = (stepUp * 100).toFixed(1) + "%";
+  document.getElementById("swpReturnVal").textContent = (annReturn * 100).toFixed(1) + "%";
+  document.getElementById("swpYearsVal").textContent = years + " Yrs";
+  const monthlyRate = Math.pow(1 + annReturn, 1 / 12) - 1;
+  let balance = startCorpus, monthlyW = initMonthly, totalWithdrawn = 0, depletedYear = null;
+  const balanceSeries = [];
+  for (let y = 1; y <= years; y++) {
+    for (let m = 1; m <= 12; m++) {
+      if (balance > 0) {
+        balance = balance * (1 + monthlyRate);
+        const actualW = Math.min(balance, monthlyW);
+        balance -= actualW;
+        totalWithdrawn += actualW;
+        if (balance <= 0 && depletedYear === null) depletedYear = y;
+      }
+    }
+    balanceSeries.push(balance);
+    monthlyW *= (1 + stepUp);
+  }
+  document.getElementById("swpStartDisplay").textContent = formatINR(startCorpus);
+  document.getElementById("swpTotalWithdrawn").textContent = formatINR(totalWithdrawn);
+  document.getElementById("swpEndBalance").textContent = formatINR(balance);
+  document.getElementById("swpStatus").textContent = depletedYear ? `Depleted in Yr ${depletedYear}` : `Lasts ${years}+ Yrs`;
+  drawLineChart("swpChart", balanceSeries, null);
+}
+function drawLineChart(canvasId, series1, series2) {
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
+  ctx.scale(dpr, dpr);
+  const w = rect.width, h = rect.height;
+  const padL = 62, padR = 16, padT = 16, padB = 28;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  ctx.clearRect(0, 0, w, h);
+  const maxVal = Math.max(...series1, ...(series2 || [0]), 1);
+  ctx.strokeStyle = "#e2e8f0"; ctx.fillStyle = "#64748b"; ctx.font = "11px sans-serif"; ctx.textAlign = "right";
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + plotH - (i / 4) * plotH;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+    ctx.fillText(formatINR((maxVal * i) / 4), padL - 6, y + 4);
+  }
+  ctx.textAlign = "center";
+  const n = series1.length;
+  [0, Math.floor(n / 2), n - 1].forEach(idx => {
+    if (series1[idx] !== undefined) {
+      const x = padL + (idx / Math.max(1, n - 1)) * plotW;
+      ctx.fillText("Yr " + (idx + 1), x, h - 8);
+    }
+  });
+  function plotLine(data, color) {
+    ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
+    data.forEach((val, i) => {
+      const x = padL + (i / Math.max(1, data.length - 1)) * plotW;
+      const y = padT + plotH - (val / maxVal) * plotH;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  }
+  if (series2) plotLine(series2, "#10b981");
+  plotLine(series1, "#2563eb");
+}
+window.addEventListener("resize", () => {
+  if (!document.getElementById("sipSection").classList.contains("hidden")) calculateAll();
+  else calculateSWP(false);
+});
+calculateAll();
+  </script>
+</body>
+</html>
