@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://1235-bot.github.io/step-up-sip-swp-calculator/sitemap.xml
